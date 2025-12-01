@@ -85,7 +85,7 @@ const ArgosHomepage = () => {
       <div className='xs:text-xl sm:text-2xl md:text-3xl font-semibold xs:m-3 sm:m-4 md:m-6'>
          Our latest offers
       </div>
-        <div className='grid xs:grid-cols-1 sm:grid-cols-2 md:grid-cols-4 xs:gap-2 sm:gap-3 md:gap-4 max-w-7xl xs:mx-2 sm:mx-3 md:mx-4 xs:mb-4 sm:mb-6 md:mb-8'>
+        <div className='grid xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-4 xs:gap-2 sm:gap-3 md:gap-4 max-w-7xl xs:mx-2 sm:mx-3 md:mx-4 xs:mb-4 sm:mb-6 md:mb-8'>
             <Offers />
         </div>
         <div className="max-w-7xl xs:mx-2 sm:mx-3 md:mx-4 xs:mb-2 sm:mb-3 md:mb-4 xs:h-[120px] sm:h-[180px] md:h-[230px] overflow-y-hidden rounded-lg">
@@ -103,7 +103,7 @@ const ArgosHomepage = () => {
         <div className='xs:text-xl sm:text-2xl md:text-3xl font-semibold xs:m-3 sm:m-4 md:m-6'>
          Get ready for Christmas
       </div>
-        <div className='grid xs:grid-cols-1 sm:grid-cols-2 md:grid-cols-4 xs:gap-2 sm:gap-3 md:gap-4 max-w-7xl xs:mx-2 sm:mx-3 md:mx-4 xs:mb-4 sm:mb-6 md:mb-8'>
+        <div className='grid xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-4 xs:gap-2 sm:gap-3 md:gap-4 max-w-7xl xs:mx-2 sm:mx-3 md:mx-4 xs:mb-4 sm:mb-6 md:mb-8'>
             <Christmas />
         </div>
         <div className='xs:text-xl sm:text-2xl md:text-3xl font-semibold xs:m-3 sm:m-4 md:m-6'>
@@ -112,7 +112,7 @@ const ArgosHomepage = () => {
         <div className='grid xs:grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xs:gap-2 sm:gap-3 md:gap-4 max-w-7xl xs:mx-2 sm:mx-3 md:mx-4 xs:mb-4 sm:mb-6 md:mb-8'>
             <MoreToArgos />
         </div>
-        <div className='grid xs:grid-cols-1 sm:grid-cols-2 md:grid-cols-4 xs:gap-2 sm:gap-3 md:gap-4 max-w-7xl xs:mx-2 sm:mx-3 md:mx-4 xs:mb-4 sm:mb-6 md:mb-8'>
+        <div className='grid xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-4 xs:gap-2 sm:gap-3 md:gap-4 max-w-7xl xs:mx-2 sm:mx-3 md:mx-4 xs:mb-4 sm:mb-6 md:mb-8'>
             <RandomOffers />
         </div>
         <div className='xs:text-xl sm:text-2xl md:text-3xl font-semibold xs:m-3 sm:m-4 md:m-6'>
