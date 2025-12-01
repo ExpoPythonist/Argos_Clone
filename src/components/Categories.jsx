@@ -43,24 +43,24 @@ const categories = [
 export function Categories() {
 
   return (
-    <div className="bg-white py-6">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center gap-8 overflow-x-auto scrollbar-hide">
+    <div className="bg-white xs:py-3 sm:py-4 md:py-6">
+        <div className="max-w-7xl mx-auto xs:px-2 sm:px-3 md:px-4">
+          <div className="flex items-center xs:gap-3 sm:gap-5 md:gap-8 overflow-x-auto scrollbar-hide">
             {categories.map((cat, idx) => (
               <button
                 key={idx}
               >
-                <div className={`flex-shrink-0 flex flex-col items-center gap-4 rounded-xl w-[90px] h-[90px] transition-all ${
+                <div className={`flex-shrink-0 flex flex-col items-center gap-4 rounded-xl xs:w-[60px] xs:h-[60px] sm:w-[75px] sm:h-[75px] md:w-[90px] md:h-[90px] transition-all ${
                   cat.active ? 'bg-gray-800 text-white' : 'bg-gray-100 hover:bg-gray-200'
                 }`}>
                     <img src={cat.icon} alt={cat.name} className="" />
                 </div>
                 
-                <span className="text-xs text-center whitespace-wrap hover:underline">{cat.name}</span>
+                <span className="xs:text-[9px] sm:text-[10px] md:text-xs text-center whitespace-wrap hover:underline">{cat.name}</span>
               </button>
             ))}
-            <button className="flex-shrink-0 w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700">
-              <ChevronRight size={24} />
+            <button className="flex-shrink-0 xs:w-12 xs:h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700">
+              <ChevronRight className="xs:w-5 xs:h-5 sm:w-6 sm:h-6 md:w-6 md:h-6" />
             </button>
           </div>
         </div>

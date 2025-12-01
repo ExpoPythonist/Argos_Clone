@@ -45,18 +45,25 @@ const trendingItems = ['Hot Deals', 'New Arrivals', 'Best Sellers', 'Top Rated',
 const blackFridayItems = ['Today\'s Deals', 'Lightning Deals', 'Early Access', 'Gift Ideas'];
 
     return (
+        <>
+        {openDropdown && (
+          <div 
+            className="xs:fixed sm:fixed md:hidden inset-0 bg-black bg-opacity-30 z-30"
+            onClick={() => setOpenDropdown(null)}
+          />
+        )}
         <div className="bg-white border-b border-gray-300 relative">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center gap-8">
-            <div className="relative">
+        <div className="max-w-7xl mx-auto xs:px-2 sm:px-3 md:px-4">
+          <div className="flex items-center xs:gap-3 sm:gap-5 md:gap-8 xs:overflow-visible sm:overflow-visible md:overflow-visible">
+            <div className="xs:static sm:static md:relative">
               <button 
-                className="relative py-4 flex items-center gap-2 hover:text-black"
+                className="relative xs:py-2 sm:py-3 md:py-4 flex items-center xs:gap-1 sm:gap-1.5 md:gap-2 hover:text-black xs:text-sm sm:text-base md:text-base whitespace-nowrap"
                 onClick={() => handleMenuClick('shop')}
                 onMouseEnter={() => handleMenuHover('shop')}
                 onMouseLeave={() => handleMenuHover('')}
               >
                 Shop
-                <ChevronDown size={16} />
+                <ChevronDown className="xs:w-3 xs:h-3 sm:w-4 sm:h-4 md:w-4 md:h-4" />
                 {hoveredMenu === 'shop' && <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-red-600 transition-all" style={{width: `${underlineWidth}%`}}></div>}
                 {openDropdown === 'shop' && <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-red-600 transition-all" style={{width: `${underlineWidth}%`}}></div>}
               </button>
@@ -64,16 +71,17 @@ const blackFridayItems = ['Today\'s Deals', 'Lightning Deals', 'Early Access', '
               {openDropdown === 'shop' && (
                 <>
                   <div 
-                    className="absolute top-full left-0 mt-0 bg-white text-gray-800 py-2 min-w-[210px] z-50"
+                    className="xs:fixed sm:fixed md:absolute xs:left-0 sm:left-0 md:left-0 top-full xs:top-auto sm:top-auto md:top-full mt-0 bg-white text-gray-800 xs:py-1 sm:py-1.5 md:py-2 xs:min-w-[160px] sm:min-w-[180px] md:min-w-[210px] z-50 shadow-lg border border-gray-200"
                   >
                     {shopItems.map((item, idx) => (
                       <button
                         key={idx}
                         onMouseEnter={() => handleHover(item)}
-                        className="block w-full text-left px-4 py-4 border-b border-gray-200 hover:bg-gray-100"
+                        onClick={() => handleHover(item)}
+                        className="block w-full text-left xs:px-2 xs:py-2 sm:px-3 sm:py-3 md:px-4 md:py-4 border-b border-gray-200 hover:bg-gray-100 xs:text-xs sm:text-sm md:text-base"
                       >
                         {item}
-                          <span className="float-right mt-1"><ChevronRight size={17} className=""/></span>
+                          <span className="float-right xs:mt-0.5 sm:mt-0.5 md:mt-1"><ChevronRight className="xs:w-4 xs:h-4 sm:w-4 sm:h-4 md:w-[17px] md:h-[17px]"/></span>
                         </button>
                     ))}
                   </div>
@@ -87,25 +95,25 @@ const blackFridayItems = ['Today\'s Deals', 'Lightning Deals', 'Early Access', '
               )}
             </div>
             
-            <div className="relative">
+            <div className="xs:static sm:static md:relative">
               <button 
-                className="relative py-4 flex items-center gap-2 hover:text-black"
+                className="relative xs:py-2 sm:py-3 md:py-4 flex items-center xs:gap-1 sm:gap-1.5 md:gap-2 hover:text-black xs:text-sm sm:text-base md:text-base whitespace-nowrap"
                 onClick={() => handleMenuClick('trending')}
                 onMouseEnter={() => handleMenuHover('trending')}
                 onMouseLeave={() => handleMenuHover('')}
               >
                 Trending
-                <ChevronDown size={16} />
+                <ChevronDown className="xs:w-3 xs:h-3 sm:w-4 sm:h-4 md:w-4 md:h-4" />
                 {hoveredMenu === 'trending' && <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-red-600 transition-all" style={{width: `${underlineWidth}%`}}></div>}
                 {openDropdown === 'trending' && <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-red-600 transition-all" style={{width: `${underlineWidth}%`}}></div>}
               </button>
               
               {openDropdown === 'trending' && (
-                <div className="absolute top-full left-0 mt-0 bg-white shadow-lg border border-gray-200 rounded-b-lg py-2 min-w-48 z-50">
+                <div className="xs:fixed sm:fixed md:absolute xs:left-0 sm:left-0 md:left-0 top-full xs:top-auto sm:top-auto md:top-full mt-0 bg-white shadow-lg border border-gray-200 rounded-b-lg xs:py-1 sm:py-1.5 md:py-2 xs:min-w-[140px] sm:min-w-[160px] md:min-w-48 z-50">
                   {trendingItems.map((item, idx) => (
                     <button
                       key={idx}
-                      className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-sm"
+                      className="block w-full text-left xs:px-2 xs:py-1.5 sm:px-3 sm:py-2 md:px-4 md:py-2 hover:bg-gray-100 xs:text-xs sm:text-xs md:text-sm"
                     >
                       {item}
                     </button>
@@ -114,9 +122,9 @@ const blackFridayItems = ['Today\'s Deals', 'Lightning Deals', 'Early Access', '
               )}
             </div>
             
-            <div className="relative">
+            <div className="xs:static sm:static md:relative">
               <button 
-                className="relative py-4 flex items-center gap-2 hover:text-black"
+                className="relative xs:py-2 sm:py-3 md:py-4 flex items-center xs:gap-1 sm:gap-1.5 md:gap-2 hover:text-black xs:text-sm sm:text-base md:text-base whitespace-nowrap"
                 onClick={() => handleMenuClick('black-friday')}
                 onMouseEnter={() => handleMenuHover('black-friday')}
                 onMouseLeave={() => handleMenuHover('')}
@@ -127,11 +135,11 @@ const blackFridayItems = ['Today\'s Deals', 'Lightning Deals', 'Early Access', '
               </button>
               
               {openDropdown === 'black-friday' && (
-                <div className="absolute top-full left-0 mt-0 bg-white shadow-lg border border-gray-200 rounded-b-lg py-2 min-w-48 z-50">
+                <div className="xs:fixed sm:fixed md:absolute xs:left-0 sm:left-0 md:left-0 top-full xs:top-auto sm:top-auto md:top-full mt-0 bg-white shadow-lg border border-gray-200 rounded-b-lg xs:py-1 sm:py-1.5 md:py-2 xs:min-w-[140px] sm:min-w-[160px] md:min-w-48 z-50">
                   {blackFridayItems.map((item, idx) => (
                     <button
                       key={idx}
-                      className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-sm"
+                      className="block w-full text-left xs:px-2 xs:py-1.5 sm:px-3 sm:py-2 md:px-4 md:py-2 hover:bg-gray-100 xs:text-xs sm:text-xs md:text-sm"
                     >
                       {item}
                     </button>
@@ -142,5 +150,6 @@ const blackFridayItems = ['Today\'s Deals', 'Lightning Deals', 'Early Access', '
           </div>
         </div>
       </div>
+      </>
     );
 }
